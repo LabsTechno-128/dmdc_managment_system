@@ -1,5 +1,5 @@
 import React from 'react';
-import { SampleQrMatrixSvg } from '../SampleCollection/components/SampleBarcodeComponents';
+import { PatientLabelSticker, formatLabelSex } from '../SampleCollection/components/SampleBarcodeComponents';
 
 export interface LabelPrintProps {
     patient: {
@@ -31,23 +31,9 @@ export const LabelPrint = React.forwardRef<HTMLDivElement, LabelPrintProps>(
 
         const copiesList = Array.from({ length: Math.max(1, copies) }, (_, i) => i);
 
-        const formatGender = (gender: string | undefined) => {
-            if (!gender) return 'N/A';
-            const g = gender.toUpperCase();
-            if (g === 'MALE' || g === 'M') return 'Male';
-            if (g === 'FEMALE' || g === 'F') return 'Female';
-            return gender;
-        };
-
-        const formatAge = (age: any) => {
-            if (age === null || age === undefined || age === '') return 'N/A';
-            const num = Number(age);
-            return isNaN(num) ? String(age) : `${num} Y`;
-        };
-
         const patientName = patient.name || '-';
-        const patientSex = formatGender(patient.gender);
-        const patientAge = formatAge(patient.age);
+        const patientSex = formatLabelSex(patient.gender);
+        const patientAge = patient.age !== undefined && patient.age !== null && patient.age !== '' ? String(patient.age) : '-';
         const patientPhone = patient.phone || 'N/A';
         const patientId = patient.patientId || '-';
         const billNo = selectedBill?.billNumber || 'N/A';
@@ -108,58 +94,21 @@ export const LabelPrint = React.forwardRef<HTMLDivElement, LabelPrintProps>(
 
                 {copiesList.map((copyIdx) => (
                     <div key={copyIdx} className="label-sticker-sheet">
-                        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px', width: '100%' }}>
-                            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '3.5mm' }}>
-                                {/* Row 1: Name */}
-                                <div style={{ fontSize: '11pt', fontWeight: 'bold', color: '#000000', display: 'flex', alignItems: 'baseline', gap: '5px', lineHeight: 1.2 }}>
-                                    <span style={{ flexShrink: 0 }}>Name:</span>
-                                    <span style={{ textTransform: 'uppercase', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                        {patientName}
-                                    </span>
-                                </div>
-
-                                {/* Row 2: Sex, Age, Phone */}
-                                <div style={{ fontSize: '8.5pt', fontWeight: 'bold', color: '#000000', display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '6px', lineHeight: 1.2 }}>
-                                    <div>
-                                        <span>Sex: </span>
-                                        <span>{patientSex}</span>
-                                    </div>
-                                    <div>
-                                        <span>Age: </span>
-                                        <span>{patientAge}</span>
-                                    </div>
-                                    <div>
-                                        <span>Phone: </span>
-                                        <span>{patientPhone}</span>
-                                    </div>
-                                </div>
-
-                                {/* Row 3: PTN ID */}
-                                <div style={{ fontSize: '9.5pt', fontWeight: 'bold', color: '#000000', display: 'flex', alignItems: 'baseline', gap: '5px', lineHeight: 1.2 }}>
-                                    <span style={{ flexShrink: 0 }}>PTN ID:</span>
-                                    <span style={{ fontFamily: 'monospace', letterSpacing: '0.5px' }}>{patientId}</span>
-                                </div>
-
-                                {/* Row 4: BILL ID */}
-                                <div style={{ fontSize: '9.5pt', fontWeight: 'bold', color: '#000000', display: 'flex', alignItems: 'baseline', gap: '5px', lineHeight: 1.2 }}>
-                                    <span style={{ flexShrink: 0 }}>BILL ID:</span>
-                                    <span style={{ fontFamily: 'monospace', letterSpacing: '0.5px' }}>{billNo}</span>
-                                </div>
-                            </div>
-
-                            {/* Optional Scannable QR Code */}
-                            {includeQrCode && billNo && billNo !== 'N/A' && (
-                                <div style={{ flexShrink: 0, paddingTop: '2px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                                    <SampleQrMatrixSvg value={billNo} size={54} />
-                                </div>
-                            )}
-                        </div>
+                        <PatientLabelSticker
+                            patientName={patientName}
+                            patientAge={patientAge}
+                            patientSex={patientSex}
+                            patientPhone={patientPhone}
+                            patientId={patientId}
+                            billNo={billNo}
+                            qrSize={includeQrCode ? 44 : 0}
+                        />
 
                         {/* Optional Tests line if enabled */}
                         {includeTestsOnSticker && selectedBill?.tests && selectedBill.tests.length > 0 && (
                             <div
                                 style={{
-                                    fontSize: '7pt',
+                                    fontSize: '7.5pt',
                                     fontWeight: 'bold',
                                     color: '#222222',
                                     borderTop: '0.5px solid #666666',

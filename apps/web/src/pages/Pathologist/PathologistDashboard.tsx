@@ -134,7 +134,7 @@ export const PathologistDashboard: React.FC = () => {
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
                     <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-                        {user?.role === 'lab_technician'
+                        {user?.role === 'lab_technician' || user?.role === 'usg_report' || user?.role === 'xray_report'
                             ? 'Lab Review & Verification Workspace'
                             : 'Pathologist & Lab Review Workspace'}
                     </h1>

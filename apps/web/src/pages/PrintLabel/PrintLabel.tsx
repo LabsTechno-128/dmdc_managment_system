@@ -17,7 +17,7 @@ import {
 import { useReactToPrint } from 'react-to-print';
 import { api } from '../../lib/api';
 import { LabelPrint } from './LabelPrint';
-import { SampleQrMatrixSvg } from '../SampleCollection/components/SampleBarcodeComponents';
+import { PatientLabelSticker, formatLabelSex } from '../SampleCollection/components/SampleBarcodeComponents';
 
 interface TestItem {
     id: string;
@@ -359,58 +359,17 @@ export function PrintLabel() {
                                 {/* Actual Label Card - Styled to closely replicate physical thermal label sticker */}
                                 <div
                                     id="screen-label-card"
-                                    className="w-[340px] h-[226px] bg-slate-100/90 rounded-[22px] border-2 border-slate-300 p-4 shadow-sm flex flex-col justify-between text-slate-900 font-sans select-none relative overflow-hidden transition-all hover:border-indigo-400 hover:shadow-md"
+                                    className="w-[340px] bg-slate-100/90 rounded-[22px] border-2 border-slate-300 p-3 shadow-sm flex flex-col justify-between text-slate-900 font-sans select-none relative overflow-hidden transition-all hover:border-indigo-400 hover:shadow-md"
                                 >
-                                    <div className="flex items-start justify-between gap-3 w-full">
-                                        <div className="flex-1 min-w-0 space-y-2.5">
-                                            {/* Line 1: Name */}
-                                            <div className="flex items-baseline gap-2">
-                                                <span className="font-bold text-sm tracking-tight text-slate-900">Name:</span>
-                                                <span className="font-bold text-sm text-slate-900 uppercase truncate">
-                                                    {patient.name || 'N/A'}
-                                                </span>
-                                            </div>
-
-                                            {/* Line 2: Sex, Age, Phone */}
-                                            <div className="flex items-baseline justify-between text-xs font-bold text-slate-800">
-                                                <div className="flex items-baseline gap-1">
-                                                    <span>Sex:</span>
-                                                    <span>{formatGender(patient.gender)}</span>
-                                                </div>
-                                                <div className="flex items-baseline gap-1">
-                                                    <span>Age:</span>
-                                                    <span>{formatAge(patient.age)}</span>
-                                                </div>
-                                                <div className="flex items-baseline gap-1">
-                                                    <span>Phone:</span>
-                                                    <span>{patient.phone || 'N/A'}</span>
-                                                </div>
-                                            </div>
-
-                                            {/* Line 3: PTN ID */}
-                                            <div className="flex items-baseline gap-2">
-                                                <span className="font-bold text-xs text-slate-900">PTN ID:</span>
-                                                <span className="font-mono font-bold text-xs tracking-wide text-slate-900">
-                                                    {patient.patientId || 'N/A'}
-                                                </span>
-                                            </div>
-
-                                            {/* Line 4: BILL ID */}
-                                            <div className="flex items-baseline gap-2">
-                                                <span className="font-bold text-xs text-slate-900">BILL ID:</span>
-                                                <span className="font-mono font-bold text-xs tracking-wide text-slate-900">
-                                                    {selectedBill?.billNumber || 'N/A'}
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        {/* QR Code on right side */}
-                                        {includeQrCode && selectedBill?.billNumber && (
-                                            <div className="shrink-0 flex items-center justify-center p-1 bg-white rounded-lg border border-slate-200">
-                                                <SampleQrMatrixSvg value={selectedBill.billNumber} size={54} />
-                                            </div>
-                                        )}
-                                    </div>
+                                    <PatientLabelSticker
+                                        patientName={patient.name || '-'}
+                                        patientAge={patient.age !== undefined && patient.age !== null && patient.age !== '' ? patient.age : '-'}
+                                        patientSex={formatLabelSex(patient.gender)}
+                                        patientPhone={patient.phone || '-'}
+                                        patientId={patient.patientId || '-'}
+                                        billNo={selectedBill?.billNumber || '-'}
+                                        qrSize={includeQrCode ? 44 : 0}
+                                    />
 
                                     {/* Optional compact tests footer if enabled */}
                                     {includeTestsOnSticker && selectedBill?.tests && selectedBill.tests.length > 0 && (

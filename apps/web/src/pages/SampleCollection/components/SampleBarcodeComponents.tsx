@@ -240,6 +240,154 @@ export const SampleQrMatrixSvg: React.FC<{ value: string; size?: number }> = ({
   );
 };
 
+// Helper to format sex as single letter M/F matching sticker standard
+export const formatLabelSex = (gender?: string) => {
+  if (!gender) return '-';
+  const g = String(gender).trim().toUpperCase();
+  if (g.startsWith('M')) return 'M';
+  if (g.startsWith('F')) return 'F';
+  return g.charAt(0);
+};
+
+// Reusable Patient Label Sticker matching the physical thermal label design
+export interface PatientLabelStickerProps {
+  patientName: string;
+  patientAge: string | number;
+  patientSex: string;
+  patientPhone: string;
+  patientId: string;
+  billNo: string;
+  qrSize?: number;
+}
+
+export const PatientLabelSticker: React.FC<PatientLabelStickerProps> = ({
+  patientName,
+  patientAge,
+  patientSex,
+  patientPhone,
+  patientId,
+  billNo,
+  qrSize = 44
+}) => {
+  return (
+    <div
+      className="patient-label-sticker"
+      style={{
+        width: '100%',
+        maxWidth: '280px',
+        boxSizing: 'border-box',
+        backgroundColor: '#ffffff',
+        color: '#000000',
+        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        padding: '3mm 4mm',
+        textAlign: 'left',
+        userSelect: 'none',
+        lineHeight: 1.3
+      }}
+    >
+      {/* Line 1: PTN Name */}
+      <div
+        style={{
+          fontSize: '11pt',
+          fontWeight: 700,
+          color: '#000000',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis'
+        }}
+      >
+        <span>PTN Name : </span>
+        <span>{patientName || '-'}</span>
+      </div>
+
+      {/* Middle Section: Lines 2 & 3 on left, QR Code on right */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '8px',
+          width: '100%',
+          marginTop: '1.5mm',
+          marginBottom: '1.5mm'
+        }}
+      >
+        <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '1.5mm' }}>
+          {/* Line 2: Age & Sex */}
+          <div
+            style={{
+              fontSize: '11pt',
+              fontWeight: 700,
+              color: '#000000',
+              display: 'flex',
+              alignItems: 'baseline'
+            }}
+          >
+            <span>Age: {patientAge !== undefined && patientAge !== null && patientAge !== '' ? patientAge : '-'}</span>
+            <span style={{ display: 'inline-block', width: '14px' }}>&nbsp;</span>
+            <span>Sex: {patientSex || '-'}</span>
+          </div>
+
+          {/* Line 3: Phone */}
+          <div
+            style={{
+              fontSize: '11pt',
+              fontWeight: 700,
+              color: '#000000',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis'
+            }}
+          >
+            <span>Phone : </span>
+            <span>{patientPhone || '-'}</span>
+          </div>
+        </div>
+
+        {/* QR Code aligned to the right of lines 2 & 3 */}
+        {/* {qrSize > 0 && billNo && billNo !== '-' && billNo !== 'N/A' && (
+          <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <SampleQrMatrixSvg value={billNo} size={qrSize} />
+          </div>
+        )} */}
+      </div>
+
+      {/* Line 4: PTN ID */}
+      <div
+        style={{
+          fontSize: '11pt',
+          fontWeight: 700,
+          color: '#000000',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis'
+        }}
+      >
+        <span>PTN ID : </span>
+        <span>{patientId || '-'}</span>
+      </div>
+
+      {/* Line 5: Bill ID */}
+      <div
+        style={{
+          fontSize: '11pt',
+          fontWeight: 700,
+          color: '#000000',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis'
+        }}
+      >
+        <span>Bill ID : </span>
+        <span>{billNo || '-'}</span>
+      </div>
+    </div>
+  );
+};
+
 // Helper to format items used for a sample
 export const getSampleItemsSummary = (sample: any) => {
   if (!sample.inventoryItems || sample.inventoryItems.length === 0) {
@@ -333,12 +481,10 @@ export const SamplePrintLabels: React.FC<SamplePrintLabelsProps> = ({
                 `${billing.patient?.firstName || ''} ${billing.patient?.lastName || ''}`.trim() ||
                 '-';
               const patientAge =
-                billing.patient?.age !== undefined && billing.patient?.age !== null
-                  ? String(billing.patient.age).padStart(2, '0')
+                billing.patient?.age !== undefined && billing.patient?.age !== null && billing.patient?.age !== ''
+                  ? String(billing.patient.age)
                   : '-';
-              const patientSex = billing.patient?.gender
-                ? String(billing.patient.gender).charAt(0).toUpperCase()
-                : '-';
+              const patientSex = formatLabelSex(billing.patient?.gender);
               const patientPhone =
                 billing.patient?.phone || billing.patient?.contactNumber || '-';
               const patientId = billing.patient?.patientId || '-';
@@ -346,21 +492,16 @@ export const SamplePrintLabels: React.FC<SamplePrintLabelsProps> = ({
 
               return (
                 <div key={sampleItem.id || idx} className="barcode-label">
-                  <div className="w-full h-full flex items-center justify-center p-1">
-                    <div className="w-full max-w-[260px] rounded-2xl border border-slate-300 bg-white px-3.5 py-2.5 flex items-center justify-between gap-3 text-left font-sans text-black">
-                      <div className="min-w-0 flex-1 space-y-0.5 text-[6px] font-bold leading-snug text-black">
-                        <div>PTN Name : {patientName}</div>
-                        <div>
-                          Age: {patientAge}&nbsp;&nbsp;Sex: {patientSex}
-                        </div>
-                        <div>Phone : {patientPhone}</div>
-                        <div>PTN ID : {patientId}</div>
-                        <div>Bill ID : {billNo}</div>
-                      </div>
-                      <div className="shrink-0 flex items-center justify-center pt-1">
-                        <SampleQrMatrixSvg value={billNo} size={54} />
-                      </div>
-                    </div>
+                  <div className="w-full h-full flex items-center justify-center p-0.5">
+                    <PatientLabelSticker
+                      patientName={patientName}
+                      patientAge={patientAge}
+                      patientSex={patientSex}
+                      patientPhone={patientPhone}
+                      patientId={patientId}
+                      billNo={billNo}
+                      qrSize={44}
+                    />
                   </div>
                 </div>
               );
@@ -373,35 +514,24 @@ export const SamplePrintLabels: React.FC<SamplePrintLabelsProps> = ({
         <div ref={singlePrintRef} id="print-single-barcode">
           {singleSampleToPrint && (
             <div className="barcode-label">
-              <div className="w-full h-full flex items-center justify-center p-1">
-                <div className="w-full max-w-[260px] rounded-2xl border border-slate-300 bg-white px-3.5 py-2.5 flex items-center justify-between gap-3 text-left font-sans text-black">
-                  <div className="min-w-0 flex-1 space-y-0.5 text-[11px] font-bold leading-snug text-black">
-                    <div className="truncate">
-                      PTN Name :{' '}
-                      {billing.patient?.name ||
-                        `${billing.patient?.firstName || ''} ${billing.patient?.lastName || ''}`.trim() ||
-                        '-'}
-                    </div>
-                    <div>
-                      Age:{' '}
-                      {billing.patient?.age !== undefined && billing.patient?.age !== null
-                        ? String(billing.patient.age).padStart(2, '0')
-                        : '-'}
-                      &nbsp;&nbsp;Sex:{' '}
-                      {billing.patient?.gender
-                        ? String(billing.patient.gender).charAt(0).toUpperCase()
-                        : '-'}
-                    </div>
-                    <div className="truncate">
-                      Phone : {billing.patient?.phone || billing.patient?.contactNumber || '-'}
-                    </div>
-                    <div className="truncate">PTN ID : {billing.patient?.patientId || '-'}</div>
-                    <div className="truncate">Bill ID : {billing.billNumber || '-'}</div>
-                  </div>
-                  <div className="shrink-0 flex items-center justify-center pt-1">
-                    <SampleQrMatrixSvg value={billing.billNumber || '-'} size={54} />
-                  </div>
-                </div>
+              <div className="w-full h-full flex items-center justify-center p-0.5">
+                <PatientLabelSticker
+                  patientName={
+                    billing.patient?.name ||
+                    `${billing.patient?.firstName || ''} ${billing.patient?.lastName || ''}`.trim() ||
+                    '-'
+                  }
+                  patientAge={
+                    billing.patient?.age !== undefined && billing.patient?.age !== null && billing.patient?.age !== ''
+                      ? String(billing.patient.age)
+                      : '-'
+                  }
+                  patientSex={formatLabelSex(billing.patient?.gender)}
+                  patientPhone={billing.patient?.phone || billing.patient?.contactNumber || '-'}
+                  patientId={billing.patient?.patientId || '-'}
+                  billNo={billing.billNumber || '-'}
+                  qrSize={44}
+                />
               </div>
             </div>
           )}

@@ -183,8 +183,8 @@ function App() {
               <Route path="/pathologist" element={<PathologistDashboard />} />
             </Route>
 
-            {/* Report Preview Route (Shared by Receptionist & Pathologist) */}
-            <Route element={<ProtectedRoute allowedRoles={['doctor', 'super_admin', 'admin', 'receptionist', 'lab_technician']} />}>
+            {/* Report Preview Route (Shared by Receptionist, Pathologist & Technicians) */}
+            <Route element={<ProtectedRoute allowedRoles={['doctor', 'super_admin', 'admin', 'receptionist', 'lab_technician', 'usg_report', 'xray_report']} />}>
               <Route path="/reports" element={<ReportsList />} />
               <Route path="/reports/:id/preview" element={<ReportPreview />} />
             </Route>

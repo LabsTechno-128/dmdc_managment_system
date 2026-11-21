@@ -77,7 +77,7 @@ export class LabResultController {
     }
 
     @Post(':sampleId/verify')
-    @Roles(UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.ADMIN, UserRole.LAB_TECHNICIAN)
+    @Roles(UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.ADMIN, UserRole.LAB_TECHNICIAN, UserRole.USG_REPORT, UserRole.XRAY_REPORT)
     async verifyResult(
         @Param('sampleId') sampleId: string,
         @Body() body: { remarks?: string, report?: string },
@@ -87,7 +87,7 @@ export class LabResultController {
     }
 
     @Post(':sampleId/reject')
-    @Roles(UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.ADMIN, UserRole.LAB_TECHNICIAN)
+    @Roles(UserRole.SUPER_ADMIN, UserRole.DOCTOR, UserRole.ADMIN, UserRole.LAB_TECHNICIAN, UserRole.USG_REPORT, UserRole.XRAY_REPORT)
     async rejectResult(
         @Param('sampleId') sampleId: string,
         @Body() body: { remarks: string },

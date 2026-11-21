@@ -269,6 +269,7 @@ export const PatientLabelSticker: React.FC<PatientLabelStickerProps> = ({
   billNo,
   qrSize = 44
 }) => {
+  console.log(qrSize);
   return (
     <div
       className="patient-label-sticker"

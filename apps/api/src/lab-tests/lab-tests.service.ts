@@ -18,39 +18,25 @@ export class LabTestsService {
   get repo() {
     return this.databaseService.repoLabTest();
   }
-  
+
   get paramRepo() {
     return this.databaseService.repoTestParameter();
   }
-  async seed() {
-    const count = await this.repo.count();
-    if (count > 0) return;
+  // async seed() {
+  //   const count = await this.repo.count();
+  //   if (count > 0) return;
 
-    const names = [
-      ['CBC (Complete Blood Count)', 350],
-      ['HBS Ag (ICT)', 500],
-      ['HBS Ag Confirmation (by ELISA)', 1000],
-      ['Anti HCV (ICT)', 600],
-      ['HIV Screening', 800],
-      ['ICT for Filarisis', 800],
-      ['Urine R/E', 250],
-      ['Creatinine', 300],
-      ['Blood Sugar Fasting', 200],
-      ['Lipid Profile', 900],
-      ['LFT (Liver Function Test)', 1200],
-      ['HbA1c', 700],
-      ['TSH', 650],
-      ['Free T4', 650],
-      ['Vitamin D', 1400],
-    ];
+  //   const names = [
+  //     ['CBC (Complete Blood Count)', 350],
+  //   ];
 
-    await this.repo.save(
-      names.map(([name, billRate]) => ({
-        name: String(name),
-        billRate: Number(billRate),
-      })),
-    );
-  }
+  //   await this.repo.save(
+  //     names.map(([name, billRate]) => ({
+  //       name: String(name),
+  //       billRate: Number(billRate),
+  //     })),
+  //   );
+  // }
 
   async findAll(page = 1, limit = 10, search = '') {
     // await this.seed();
@@ -138,7 +124,7 @@ export class LabTestsService {
   }
 
   async summary() {
-    await this.seed();
+    // await this.seed();
     const total = await this.repo.count();
     return {
       total,
@@ -159,7 +145,7 @@ export class LabTestsService {
 
   async createParameter(testId: number, dto: any, userId: string) {
     const test = await this.findOne(testId);
-    
+
     // Check name uniqueness within the same test
     const duplicate = await this.paramRepo.findOne({
       where: { testId: test.id, name: dto.name.trim() }
@@ -180,7 +166,7 @@ export class LabTestsService {
       displayOrder: nextOrder,
       createdById: userId,
     });
-    
+
     return this.paramRepo.save(param);
   }
 
@@ -219,9 +205,9 @@ export class LabTestsService {
 
   async reorderParameters(testId: number, paramIds: string[]) {
     await this.findOne(testId);
-    
+
     const params = await this.paramRepo.find({ where: { testId } });
-    
+
     // Update order based on the provided array
     for (let i = 0; i < paramIds.length; i++) {
       const p = params.find(p => p.id === paramIds[i]);
@@ -230,7 +216,7 @@ export class LabTestsService {
         await this.paramRepo.save(p);
       }
     }
-    
+
     return this.getParameters(testId);
   }
 }

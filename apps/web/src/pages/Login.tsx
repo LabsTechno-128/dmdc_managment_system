@@ -26,7 +26,7 @@ export const Login: React.FC = () => {
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: 'superadmin@example.com', password: 'superadmin123' }
+    defaultValues: { email: 'exampl@example.com', password: 'none' }
   });
 
   const onSubmit = async (data: LoginFormValues) => {
@@ -78,8 +78,8 @@ export const Login: React.FC = () => {
                   type="email"
                   {...register('email')}
                   className={`block w-full rounded-2xl border bg-slate-50/50 py-3.5 pl-12 pr-4 text-sm font-semibold text-slate-900 transition-all outline-none focus:bg-white ${errors.email
-                      ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
-                      : 'border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10'
+                    ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                    : 'border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10'
                     }`}
                   placeholder="name@diagnosticpro.com"
                 />
@@ -97,8 +97,8 @@ export const Login: React.FC = () => {
                   type={showPassword ? "text" : "password"}
                   {...register('password')}
                   className={`block w-full rounded-2xl border bg-slate-50/50 py-3.5 pl-12 pr-12 text-sm font-semibold text-slate-900 transition-all outline-none focus:bg-white ${errors.password
-                      ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
-                      : 'border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10'
+                    ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                    : 'border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10'
                     }`}
                   placeholder="••••••••"
                 />

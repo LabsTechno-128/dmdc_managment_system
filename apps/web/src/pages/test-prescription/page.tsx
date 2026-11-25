@@ -80,7 +80,7 @@
 //                             82/83, 2nd Floor, Assalam Tower, Zoo Road, Mirpur - 1, Dhaka.
 //                         </p>
 //                         <div className="flex flex-wrap items-baseline gap-x-6 text-sm md:text-[15px]">
-//                             <span>Phone: 01234567890, 01234567899</span>
+//                             <span>Phone: 01787-838001,01313-66603, 01234567899</span>
 //                             <span>E-mail: dmdc.contact@gmail.com</span>
 //                         </div>
 //                     </div>
@@ -181,7 +181,7 @@
 
 //                         <p className="mt-10 text-slate-800 font-sans">
 //                             Call for Serial :{" "}
-//                             <span className="font-semibold">01234567890</span>
+//                             <span className="font-semibold">01787-838001,01313-66603</span>
 //                         </p>
 //                     </div>
 //                 </div>
@@ -357,7 +357,7 @@ function MedicalForm() {
                         82/83, 2nd Floor, Assalam Tower, Zoo Road, Mirpur - 1, Dhaka.
                     </p>
                     <div className="flex flex-wrap items-baseline gap-x-6 text-sm md:text-[15px]">
-                        <span>Phone: 01234567890, 01234567899</span>
+                        <span>Phone: 01787-838001,01313-66603, 01234567899</span>
                         <span>E-mail: dmdc.contact@gmail.com</span>
                     </div>
                 </div>
@@ -455,7 +455,7 @@ function MedicalForm() {
 
                     <p className="mt-10 text-slate-800 font-sans">
                         Call for Serial :{" "}
-                        <span className="font-semibold">01234567890</span>
+                        <span className="font-semibold">01787-838001,01313-66603</span>
                     </p>
                 </div>
             </div>

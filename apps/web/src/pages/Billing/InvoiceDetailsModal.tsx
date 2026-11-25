@@ -201,12 +201,12 @@ export const InvoiceDetailsModal: React.FC<InvoiceDetailsModalProps> = ({
 
   const issueDate = invoice?.createdAt
     ? new Date(invoice.createdAt).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      })
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    })
     : 'N/A';
 
   const dueDateText =
@@ -389,39 +389,34 @@ export const InvoiceDetailsModal: React.FC<InvoiceDetailsModalProps> = ({
                 </div>
 
                 <div
-                  className={`border rounded-2xl p-4.5 flex flex-col justify-between ${
-                    dueAmount > 0
+                  className={`border rounded-2xl p-4.5 flex flex-col justify-between ${dueAmount > 0
                       ? 'bg-rose-50/70 border-rose-200'
                       : 'bg-slate-50 border-slate-200'
-                  }`}
+                    }`}
                 >
                   <span
-                    className={`text-xs font-medium uppercase tracking-wider ${
-                      dueAmount > 0 ? 'text-rose-700 font-semibold' : 'text-slate-500'
-                    }`}
+                    className={`text-xs font-medium uppercase tracking-wider ${dueAmount > 0 ? 'text-rose-700 font-semibold' : 'text-slate-500'
+                      }`}
                   >
                     Outstanding Due
                   </span>
                   <div className="mt-2 flex items-baseline justify-between">
                     <span
-                      className={`text-2xl font-black ${
-                        dueAmount > 0 ? 'text-rose-600' : 'text-slate-700'
-                      }`}
+                      className={`text-2xl font-black ${dueAmount > 0 ? 'text-rose-600' : 'text-slate-700'
+                        }`}
                     >
                       {dueAmount.toLocaleString()}
                     </span>
                     <span
-                      className={`text-xs font-bold ${
-                        dueAmount > 0 ? 'text-rose-500' : 'text-slate-500'
-                      }`}
+                      className={`text-xs font-bold ${dueAmount > 0 ? 'text-rose-500' : 'text-slate-500'
+                        }`}
                     >
                       BDT
                     </span>
                   </div>
                   <span
-                    className={`text-[11px] mt-1 ${
-                      dueAmount > 0 ? 'text-rose-500 font-medium' : 'text-slate-400'
-                    }`}
+                    className={`text-[11px] mt-1 ${dueAmount > 0 ? 'text-rose-500 font-medium' : 'text-slate-400'
+                      }`}
                   >
                     {dueAmount > 0 ? 'Payment required' : 'No balance due'}
                   </span>
@@ -451,7 +446,7 @@ export const InvoiceDetailsModal: React.FC<InvoiceDetailsModalProps> = ({
                     </p>
                     <p className="flex items-center gap-1.5">
                       <Phone size={14} className="text-slate-400 shrink-0" />
-                      <span>{invoice.clinic?.phone || '01234567890, 01234567899'}</span>
+                      <span>{invoice.clinic?.phone || '01787-838001,01313-66603, 01234567899'}</span>
                     </p>
                     <p className="flex items-center gap-1.5">
                       <Mail size={14} className="text-slate-400 shrink-0" />
@@ -707,9 +702,8 @@ export const InvoiceDetailsModal: React.FC<InvoiceDetailsModalProps> = ({
                           Outstanding Balance Due:
                         </span>
                         <span
-                          className={`font-mono text-sm ${
-                            dueAmount > 0 ? 'text-rose-600' : 'text-slate-700'
-                          }`}
+                          className={`font-mono text-sm ${dueAmount > 0 ? 'text-rose-600' : 'text-slate-700'
+                            }`}
                         >
                           {dueAmount.toLocaleString()} BDT
                         </span>
@@ -969,12 +963,12 @@ export const InvoiceDetailsModal: React.FC<InvoiceDetailsModalProps> = ({
                           {payments.map((tx: any) => {
                             const txDate = tx.createdAt
                               ? new Date(tx.createdAt).toLocaleDateString('en-US', {
-                                  year: 'numeric',
-                                  month: 'short',
-                                  day: 'numeric',
-                                  hour: '2-digit',
-                                  minute: '2-digit',
-                                })
+                                year: 'numeric',
+                                month: 'short',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })
                               : 'N/A';
                             const receiver = tx.receivedBy
                               ? `${tx.receivedBy.firstName || ''} ${tx.receivedBy.lastName || ''}`.trim() || tx.receivedBy.email
@@ -991,13 +985,12 @@ export const InvoiceDetailsModal: React.FC<InvoiceDetailsModalProps> = ({
                                 </td>
                                 <td className="p-3.5">
                                   <span
-                                    className={`inline-block px-2 py-0.5 rounded text-[11px] font-semibold uppercase ${
-                                      tx.type === 'REFUND'
+                                    className={`inline-block px-2 py-0.5 rounded text-[11px] font-semibold uppercase ${tx.type === 'REFUND'
                                         ? 'bg-rose-100 text-rose-700'
                                         : tx.type === 'SETTLEMENT'
-                                        ? 'bg-purple-100 text-purple-700'
-                                        : 'bg-emerald-100 text-emerald-700'
-                                    }`}
+                                          ? 'bg-purple-100 text-purple-700'
+                                          : 'bg-emerald-100 text-emerald-700'
+                                      }`}
                                   >
                                     {tx.type === 'SETTLEMENT' ? 'WAIVER / SETTLE' : (tx.type || 'PAYMENT')}
                                   </span>

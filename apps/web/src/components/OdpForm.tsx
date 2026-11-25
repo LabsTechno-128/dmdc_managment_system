@@ -110,7 +110,7 @@ function MedicalForm({ data }: { data: Appointment }) {
                         82/83, 2nd Floor, Assalam Tower, Zoo Road, Mirpur - 1, Dhaka.
                     </p>
                     <div className="flex flex-wrap items-baseline gap-x-4 text-xs md:text-[13px] mt-0.5 opacity-95">
-                        <span>Phone: 01234567890, 01234567899</span>
+                        <span>Phone: 01787-838001,01313-66603, 01234567899</span>
                         <span>E-mail: dmdc.contact@gmail.com</span>
                     </div>
                 </div>
@@ -193,7 +193,7 @@ function MedicalForm({ data }: { data: Appointment }) {
                     </div>
 
                     <div className="mt-auto pt-1 text-slate-800 text-[10px]">
-                        Call for Serial: <span className="font-bold text-[10px] ml-1">01234567890</span>
+                        Call for Serial: <span className="font-bold text-[10px] ml-1">01787-838001,01313-66603</span>
                     </div>
                 </div>
             </div>

@@ -105,7 +105,7 @@ function MedicalForm({ data }: { data: Appointment }) {
                             Dr. Muazzem Medical Diagnostic Center
                         </h1>
                         <p className="text-[10px] text-slate-500 mt-0.5">
-                            82/83, Assalam Tower, Zoo Road, Mirpur - 1, Dhaka. Phone: 01234567890, 01234567899
+                            82/83, Assalam Tower, Zoo Road, Mirpur - 1, Dhaka. Phone: 01787-838001,01313-66603, 01234567899
                         </p>
                     </div>
                 </div>
@@ -236,7 +236,7 @@ function MedicalForm({ data }: { data: Appointment }) {
                     {/* Call for Serial (Gorgeous highlight card) */}
                     <div className="bg-emerald-50/35 border border-emerald-100 rounded-2xl p-3 text-center my-3">
                         <span className="text-[9px] font-bold text-emerald-800 uppercase tracking-widest block mb-1">Call for Serial</span>
-                        <span className="text-sm font-black text-slate-800 tracking-wider">01234567890</span>
+                        <span className="text-sm font-black text-slate-800 tracking-wider">01787-838001,01313-66603</span>
                     </div>
 
                     {/* Slip Signature Footer */}

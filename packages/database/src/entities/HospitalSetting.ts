@@ -11,7 +11,7 @@ export class HospitalSetting {
     @Column({ type: 'text', default: '82/83, 2nd Floor, Assalam Tower, Zoo Road, Mirpur - 1, Dhaka' })
     address!: string;
 
-    @Column({ length: 100, default: '01234567890, 01234567899' })
+    @Column({ length: 100, default: '01787-838001,01313-66603, 01234567899' })
     phone!: string;
 
     @Column({ length: 100, default: 'dmdc.contact@gmail.com' })

@@ -14,7 +14,7 @@ export class SettingsService {
             setting = repo.create({
                 centerName: 'Dr. Muazzem Medical Diagnostic Center',
                 address: '82/83, 2nd Floor, Assalam Tower, Zoo Road, Mirpur - 1, Dhaka',
-                phone: '01234567890, 01234567899',
+                phone: '01787-838001,01313-66603, 01234567899',
                 email: 'dmdc.contact@gmail.com',
                 webaddress: '',
                 currency: 'BDT',

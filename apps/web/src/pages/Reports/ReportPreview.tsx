@@ -97,7 +97,7 @@ export const ReportPreview: React.FC = () => {
 
     const clinicName = settings?.centerName || 'Dr. Muazzem Medical Diagnostic Center';
     const clinicAddress = settings?.address || '82/83, 2nd Floor, Assalam Tower, Zoo Road, Mirpur - 1, Dhaka.';
-    const clinicPhone = settings?.phone || '01234567890, 01234567899';
+    const clinicPhone = settings?.phone || '01787-838001,01313-66603, 01234567899';
     const clinicEmail = settings?.email || 'dmdc.contact@gmail.com';
     const clinicWeb = settings?.webaddress || settings?.webAddress || '';
 

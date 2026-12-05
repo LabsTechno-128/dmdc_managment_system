@@ -37,7 +37,9 @@ export const Login: React.FC = () => {
       setAuth(accessToken, user);
       navigate('/');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Login failed. Please check your credentials.');
+      const rawMessage = err?.response?.data?.message || err?.message;
+      const errorMessage = Array.isArray(rawMessage) ? rawMessage.join(', ') : rawMessage;
+      setError(errorMessage || 'Login failed. Please check your credentials.');
     }
   };
 

@@ -8,17 +8,17 @@ async function bootstrap() {
   const app = await NestFactory.createApplicationContext(AppModule);
   const databaseService = app.get(DatabaseService);
 
-  const email = 'superadmin@example.com';
-  
+  const email = 'superadmin1@example.com';
+
   const existingAdmin = await databaseService.repoUser().findOne({ where: { email } });
-  
+
   if (existingAdmin) {
     console.log('Superadmin already exists!');
     await app.close();
     return;
   }
 
-  const hashedPassword = await bcrypt.hash('superadmin123', 10);
+  const hashedPassword = await bcrypt.hash('superadmin1234', 10);
 
   const superadmin = databaseService.repoUser().create({
     firstName: 'Super',
@@ -31,7 +31,7 @@ async function bootstrap() {
   });
 
   await databaseService.repoUser().save(superadmin);
-  
+
   console.log('Superadmin created successfully!');
   console.log('Email:', email);
   console.log('Password: superadmin123');
